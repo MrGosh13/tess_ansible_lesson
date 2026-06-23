@@ -1,0 +1,15 @@
+---
+
+# base tasks, such as updating cache
+
+- name: Update cache on debian based servers
+  apt:
+    update_cache: yes
+  changed_when: false
+  when: "'debian' in group_names"
+
+- name: Update cache on RedHat based servers
+  dnf:
+    update_cache: yes
+  changed_when: false
+  when: "'rhel' in group_names"

@@ -1,0 +1,49 @@
+
+# Inventory for ansible
+
+# Controller (Red Hat)
+[controller]
+control ansible_host=10.0.2.15
+
+# App servers (debian)
+[app]
+app_server1 ansible_host=10.0.2.10
+app_server2 ansible_host=10.0.2.11
+
+# Web server (debian)
+[web]
+web_server1 ansible_host=10.0.2.12
+
+# Red Hat server (rocky)
+[rhel]
+redhat_server1 ansible_host=10.0.2.14
+
+# Production servers
+[prod]
+app_server1
+web_server1
+
+# Test servers
+[test]
+app_server2
+redhat_server1
+
+# All servers, no controller
+[managed:children]
+app
+web
+rhel
+
+# Debian based
+[debian]
+app_server1
+app_server2
+web_server1
+
+# RedHat based
+[redhat]
+control
+redhat_server1
+
+
+

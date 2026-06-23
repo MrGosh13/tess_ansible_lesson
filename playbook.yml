@@ -1,0 +1,6 @@
+---
+
+- hosts: managed
+  become: true
+  roles:
+    - role: base
