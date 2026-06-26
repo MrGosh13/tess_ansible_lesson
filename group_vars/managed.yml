@@ -1,0 +1,10 @@
+#variables for the managed inventory group.
+
+bootstrap_packages:
+  Debian: 
+    - git
+    - curl
+  RedHat:
+    - git
+    - curl
+

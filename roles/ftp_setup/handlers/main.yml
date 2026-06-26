@@ -1,0 +1,6 @@
+---
+
+- name: restart vsftpd
+  ansible.builtin.service:
+    name: "{{ ftp_packages[ansible_os_family] }}"
+    state: restarted

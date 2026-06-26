@@ -1,0 +1,26 @@
+---
+
+- name: Ensure fpt server is setup, and running.
+  package:
+    name: "{{ ftp_packages[ansible_os_family] }}"
+    state: present
+
+- name: Set VSFTPD sandbox config.
+  ansible.builtin.lineinfile:
+    path: "{{ vsftpd_path[ansible_os_family] }}"
+    regexp: '^seccomp_sandbox='
+    line: "seccomp_sandbox=NO"
+
+- name: Set VSFTPD isolate config.
+  ansible.builtin.lineinfile:
+    path: "{{ vsftpd_path[ansible_os_family] }}"
+    regexp: '^isolate_network='
+    line: "isolate_network=NO"
+
+- name: Enable and run the service.
+  service:
+    name: "{{ item }}"
+    state: started
+    enabled: yes
+  loop: "{{ ftp_packages[ansible_os_family] }}"
+  notify: restart "{{ ftp_packages[ansible_os_family]}}"

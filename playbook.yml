@@ -3,4 +3,14 @@
 - hosts: managed
   become: true
   roles:
-    - role: base
+    - base
+    - groups
+    - users
+    - bootstrap
+
+- hosts: test
+  become: true  
+  roles:
+    - ftp_setup
+    
+

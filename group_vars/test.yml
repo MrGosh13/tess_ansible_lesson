@@ -1,0 +1,16 @@
+#variables for test servers
+
+
+#Vars for vsftpd config path.
+vsftpd_path:
+  Debian: /etc/vsftpd.conf
+  RedHat: /etc/vsftpd/vsftpd.conf
+
+
+
+#Vars for package names.
+ftp_packages:
+  Debian:
+    - vsftpd
+  RedHat:
+    - vsftpd

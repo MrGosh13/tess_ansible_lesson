@@ -1,1 +1,11 @@
-#base tasks incl refresh and update c
+---
+
+- name: Add users to managed servers.
+  user:
+    name: "{{ item }}"
+    create_home: yes
+    append: yes
+    groups: brotherhood 
+  with_items:
+    - kane
+    - seth

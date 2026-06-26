@@ -1,0 +1,10 @@
+NEXT UP ON DENNIS LEARNS ANSIBLE.
+
+Try to make "inventory" the default inventory.
+
+Also try to get rid of the -b -K 
+
+So one could just write : ansible-playbook playbook.yml
+
+plus kijk naar Tess der "webserver.yml"
+

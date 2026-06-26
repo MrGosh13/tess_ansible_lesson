@@ -1,0 +1,7 @@
+---
+
+
+- name: Add group "Brotherhood" to all managed servers.
+  group: 
+    name: brotherhood 
+    state: present

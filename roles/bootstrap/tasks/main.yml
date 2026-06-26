@@ -1,0 +1,6 @@
+---
+
+- name: Install basic packages on managed servers.
+  package:
+   name: "{{ bootstrap_packages[ansible_os_family] }}"
+   state: present
